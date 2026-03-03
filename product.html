@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Solutions Store | MediCore Precision Technology</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/SplitText3.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #1b261a;
+            --primary-cream: #f5f5f0;
+            --accent-gold: #a68d60;
+            --btn-gold: #8b9467;
+            --text-light: #f5f5f0;
+            --font-serif: "Playfair Display", serif;
+            --font-sans: "Montserrat", sans-serif;
+        }
+
+        /* Nav Consistency */
+        header {
+            background: rgba(27, 38, 26, 0.9) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Hero Refinement */
+        .dark-pages-hero {
+            background-color: #162115;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100" opacity="0.05"><path d="M10 90 Q 30 70 10 50 Q 5 30 20 10" fill="none" stroke="white" stroke-width="0.5"/><path d="M90 10 Q 70 30 90 50 Q 95 70 80 90" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+            background-attachment: fixed;
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+
+        .dark-pages-hero h1 {
+            font-family: var(--font-serif);
+            font-size: 82px;
+            color: #f4f4ec;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            font-weight: 300;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        /* Specialties Section Styles */
+        .specialties {
+            background-color: #fbfaf5;
+            padding: 140px 0;
+            position: relative;
+        }
+
+        .specialties-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .specialties-header h2 {
+            font-family: var(--font-serif);
+            font-size: 58px;
+            line-height: 1.1;
+            color: #1b261a;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .specialties-tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: 80px;
+        }
+
+        .tab-item {
+            flex: 1;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(27, 38, 26, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-top: 3px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .tab-item.active {
+            color: #1b261a;
+            border-top: 3px solid #1b261a;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .tab-icon-small {
+            width: 20px;
+            height: 20px;
+        }
+
+        .specialties-content {
+            display: flex;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .specialties-left {
+            flex: 1;
+        }
+
+        .specialties-left p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .checkmark-list {
+            list-style: none;
+            margin-bottom: 50px;
+            padding: 0;
+        }
+
+        .checkmark-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            color: #1b261a;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .check-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-gold);
+        }
+
+        .specialties-right {
+            flex: 1;
+        }
+
+        .tab-image-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tab-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* E-commerce Specific Styles */
+        .shop-section {
+            background-color: #fbfaf5;
+            padding: 100px 0 140px;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border-radius: 50px;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #1b261a;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #1b261a;
+            color: #fff;
+            border-color: #1b261a;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-image-box {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .product-image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image-box img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-gold);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            gap: 10px;
+            transition: bottom 0.4s ease;
+            z-index: 3;
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-cart {
+            background: #1b261a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cart i {
+            font-size: 14px;
+        }
+
+        .btn-quick {
+            background: #f0f0f0;
+            color: #1b261a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-cat {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a68d60;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            color: #1b261a;
+            margin-bottom: 12px;
+            font-weight: 900 !important;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1b261a;
+        }
+
+        .price-old {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: #bbb;
+            margin-right: 8px;
+        }
+
+        /* Toast Notification */
+        #cart-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1b261a;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #cart-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Utilities */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 990px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dark-pages-hero h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 991px) {
+
+            .specialties-content,
+            .impact-container {
+                flex-direction: column;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .benefits-grid,
+            .tier-grid,
+            .journey-path {
+                grid-template-columns: 1fr;
+            }
+
+            .dark-pages-hero h1 {
+                font-size: 48px;
+            }
+
+            .specialties-header h2 {
+                font-size: 38px;
+            }
+
+            .specialties-tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-item {
+                flex: 1 1 50%;
+            }
+
+            .specialties-left,
+            .specialties-right {
+                width: 100%;
+                text-align: center;
+            }
+
+            .checkmark-list li {
+                justify-content: center;
+            }
+
+            .impact-text {
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .stats-list {
+                justify-content: center;
+            }
+
+            .care-tiers .container,
+            .diagnostic-journey .container {
+                text-align: center;
+            }
+
+            .journey-step {
+                margin-top: 30px;
+            }
+
+            .mobile-menu-toggle {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="premium-about-page">
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.webp" alt="MedTech Logo" class="header-logo">
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="dropdown">
+                    <a href="index.html">Home <span class="dropdown-icon">⮟</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html">Home 1</a></li>
+                        <li><a href="home2.html">Home 2</a></li>
+                    </ul>
+                </li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="Login.html">Login</a></li>
+                <li><a href="Dashboard.html">Dashboard</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+            <a href="home1404.html" class="btn-purchase">Get Quote</a>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Refined Hero -->
+        <section class="dark-pages-hero">
+            <div class="container">
+                <h1 class="reveal-up">ELITE SOLUTIONS SHOP</h1>
+                <div class="breadcrumbs reveal-up">
+                    <a href="index.html" style="color: inherit; text-decoration: none;">HOME</a> / <span
+                        style="color: #a68d60;">PRODUCT STORE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Infinite Marquee Banner -->
+        <div class="infinite-marquee refined"
+            style="background-color: #929a73; padding: 22px 0; overflow: hidden; white-space: nowrap;">
+            <div class="marquee-inner refined"
+                style="display: inline-block; animation: marquee-scroll 30s linear infinite;">
+                <span
+                    style="font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-right: 40px; color: #f4f4ec;">Innovative
+                    Solutions ❃ Precision Care ❃ Advanced Diagnostics ❃ Future of Medicine ❃ Clinical Excellence
+                    ❃</span>
+                <span
+                    style="font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-right: 40px; color: #f4f4ec;">Innovative
+                    Solutions ❃ Precision Care ❃ Advanced Diagnostics ❃ Future of Medicine ❃ Clinical Excellence
+                    ❃</span>
+                <span
+                    style="font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-right: 40px; color: #f4f4ec;">Innovative
+                    Solutions ❃ Precision Care ❃ Advanced Diagnostics ❃ Future of Medicine ❃ Clinical Excellence
+                    ❃</span>
+            </div>
+        </div>
+        <style>
+            @keyframes marquee-scroll {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+        </style>
+
+        <!-- Section 3: Product Store -->
+        <section class="shop-section">
+            <div class="container">
+                <div class="shop-header reveal-up">
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-filter="all">All Solutions</button>
+                        <button class="filter-btn" data-filter="diagnostics">Diagnostics</button>
+                        <button class="filter-btn" data-filter="monitoring">Monitoring</button>
+                        <button class="filter-btn" data-filter="surgical">Surgical</button>
+                    </div>
+                    <div class="shop-results">
+                        <span style="color: #777; font-size: 14px;">Showing 1–8 of 24 results</span>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card reveal-up" data-category="diagnostics">
+                        <div class="product-badge">New</div>
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-1.webp" alt="Neural Scanner Pro">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Diagnostics</span>
+                            <h3 class="product-title">Neural Scanner Pro</h3>
+                            <div class="product-price">$8,499.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card reveal-up" data-category="monitoring">
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-2.webp" alt="VitalTrack Elite">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Monitoring</span>
+                            <h3 class="product-title">VitalTrack Elite</h3>
+                            <div class="product-price">$1,250.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card reveal-up" data-category="surgical">
+                        <div class="product-badge">Top Seller</div>
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-3.webp" alt="Precision Robo-Arm">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Surgical</span>
+                            <h3 class="product-title">Precision Robo-Arm</h3>
+                            <div class="product-price">$12,999.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card reveal-up" data-category="diagnostics">
+                        <div class="product-image-box">
+                            <img src="assets/about_team.webp" alt="Diagnostic Suite v5">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Diagnostics</span>
+                            <h3 class="product-title">Diagnostic Suite v5</h3>
+                            <div class="product-price"><span class="price-old">$3,500</span>$2,800.00</div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5-8 (Reusing images for demo) -->
+                    <div class="product-card reveal-up" data-category="surgical">
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-3.webp" alt="NanoSuture Kit">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Surgical</span>
+                            <h3 class="product-title">NanoSuture Kit</h3>
+                            <div class="product-price">$450.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card reveal-up" data-category="monitoring">
+                        <div class="product-badge">Sale</div>
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-2.webp" alt="HeartLink Hub">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Monitoring</span>
+                            <h3 class="product-title">HeartLink Hub</h3>
+                            <div class="product-price"><span class="price-old">$899</span>$650.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card reveal-up" data-category="diagnostics">
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-1.webp" alt="OpticMapper 2.0">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Diagnostics</span>
+                            <h3 class="product-title">OpticMapper 2.0</h3>
+                            <div class="product-price">$5,400.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card reveal-up" data-category="surgical">
+                        <div class="product-image-box">
+                            <img src="assets/medical-tabs-3.webp" alt="LaserScalpel X1">
+                            <div class="product-actions">
+                                <a href="home1404.html" class="action-btn btn-cart"><i class="fas fa-shopping-cart"></i>
+                                    Add to
+                                    Cart</a>
+                                <a href="home1404.html" class="action-btn btn-quick"><i class="fas fa-eye"></i> Quick
+                                    View</a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-cat">Surgical</span>
+                            <h3 class="product-title">LaserScalpel X1</h3>
+                            <div class="product-price">$2,300.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Toast -->
+        <div id="cart-toast">
+            <i class="fas fa-check-circle" style="color: var(--accent-gold); font-size: 24px;"></i>
+            <div>
+                <strong style="display: block;">Item Added!</strong>
+                <span style="font-size: 13px; opacity: 0.8;">Your product is in the cart.</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-decoration left-bottom"></div>
+        <div class="footer-decoration right-top"></div>
+
+        <div class="container">
+            <!-- Footer Top Bar -->
+            <div class="footer-top-bar">
+                <div class="footer-logo-brand">
+                    <a href="index.html">
+                        <img src="assets/logo.webp" alt="MedTech Logo" class="footer-logo"
+                            style="height: 40px; width: auto;">
+                    </a>
+                </div>
+                <div class="footer-social-strip">
+                    <a href="home1404.html" class="social-box"><i class="fab fa-pinterest-p">P</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-x-twitter">X</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-facebook-f">f</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-instagram">O</i></a>
+                </div>
+            </div>
+
+            <!-- Footer Main Content -->
+            <div class="footer-main-grid">
+                <!-- Column 1: Quick Links -->
+                <div class="footer-main-col">
+                    <h3 class="footer-title">Quick Link</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About Us.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Newsletter -->
+                <div class="footer-main-col newsletter-center">
+                    <h3 class="footer-title serif-title">Subscribe newsletters</h3>
+                    <form action="home1404.html" class="newsletter-inline">
+                        <input type="email" placeholder="Enter Your Email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="footer-sub-links">
+                        <a href="home1404.html">Help</a>
+                        <span class="sub-sep">/</span>
+                        <a href="home1404.html">Privacy Policy</a>
+                        <span class="sub-sep">/</span>
+                        <a href="home1404.html">Terms & Condition</a>
+                    </div>
+                </div>
+
+                <!-- Column 3: Contact -->
+                <div class="footer-main-col contact-col">
+                    <h3 class="footer-title">Get In Touch</h3>
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <span class="contact-text">+91 - 123 466 963</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span class="contact-text">info@stackly.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span class="contact-text">Aiswraya complex, coimbatore,tamilnadu
+                                india</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>Copyright © 2026 All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // E-commerce Filtering Logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const products = document.querySelectorAll('.product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    products.forEach(product => {
+                        const category = product.getAttribute('data-category');
+
+                        // GSAP transition for filtering
+                        if (filter === 'all' || filter === category) {
+                            product.style.display = 'block';
+                            gsap.to(product, {
+                                opacity: 1,
+                                scale: 1,
+                                duration: 0.4,
+                                ease: "power2.out"
+                            });
+                        } else {
+                            gsap.to(product, {
+                                opacity: 0,
+                                scale: 0.9,
+                                duration: 0.3,
+                                ease: "power2.in",
+                                onComplete: () => {
+                                    product.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+
+            // Add to Cart Feedback
+            const cartBtns = document.querySelectorAll('.btn-cart');
+            const toast = document.getElementById('cart-toast');
+
+            cartBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Show toast
+                    toast.classList.add('show');
+
+                    // Button feedback
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    btn.style.background = '#8b9467';
+
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '#1b261a';
+                    }, 3000);
+                });
+            });
+
+            // IntersectionObserver for reveal animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up, .reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

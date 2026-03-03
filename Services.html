@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | MediCore Precision Technology</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/SplitText3.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #1b261a;
+            --primary-cream: #f5f5f0;
+            --accent-gold: #a68d60;
+            --btn-gold: #8b9467;
+            --text-light: #f5f5f0;
+            --font-serif: "Playfair Display", serif;
+            --font-sans: "Montserrat", sans-serif;
+        }
+
+        /* Nav Consistency */
+        header {
+            background: rgba(27, 38, 26, 0.9) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Hero Refinement */
+        .dark-pages-hero {
+            background-color: #162115;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100" opacity="0.05"><path d="M10 90 Q 30 70 10 50 Q 5 30 20 10" fill="none" stroke="white" stroke-width="0.5"/><path d="M90 10 Q 70 30 90 50 Q 95 70 80 90" fill="none" stroke="white" stroke-width="0.5"/></svg>');
+            background-attachment: fixed;
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+
+        .dark-pages-hero h1 {
+            font-family: var(--font-serif);
+            font-size: 82px;
+            color: #f4f4ec;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            font-weight: 300;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        /* Specialties Section Styles */
+        .specialties {
+            background-color: #fbfaf5;
+            padding: 140px 0;
+            position: relative;
+        }
+
+        .specialties-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .specialties-header h2 {
+            font-family: var(--font-serif);
+            font-size: 58px;
+            line-height: 1.1;
+            color: #1b261a;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .specialties-tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: 80px;
+        }
+
+        .tab-item {
+            flex: 1;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: rgba(27, 38, 26, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-top: 3px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .tab-item.active {
+            color: #1b261a;
+            border-top: 3px solid #1b261a;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .tab-icon-small {
+            width: 20px;
+            height: 20px;
+        }
+
+        .specialties-content {
+            display: flex;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .specialties-left {
+            flex: 1;
+        }
+
+        .specialties-left p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .checkmark-list {
+            list-style: none;
+            margin-bottom: 50px;
+            padding: 0;
+        }
+
+        .checkmark-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            color: #1b261a;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .check-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-gold);
+        }
+
+        .specialties-right {
+            flex: 1;
+        }
+
+        .tab-image-container {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tab-image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Benefits Section Styles */
+        .benefits {
+            background-color: #fbfaf5;
+            padding: 0 0 140px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-wrap {
+            height: 500px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+            transition: all 0.5s ease;
+        }
+
+        .benefit-overlay {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            background: #1b251a;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .benefit-overlay-content {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 20px;
+        }
+
+        .benefit-overlay-content h3 {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            color: #fff;
+            margin-top: 10px;
+            font-weight: 900;
+        }
+
+        .benefit-image-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .benefit-text-reveal {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 75%;
+            height: 100%;
+            padding: 50px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .benefit-text-reveal h3 {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            color: #1b261a;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .benefit-wrap:hover .benefit-overlay {
+            transform: translateX(-75%);
+        }
+
+        .benefit-wrap:hover .benefit-image-content {
+            width: 25%;
+        }
+
+        /* Utilities */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Care Tiers & Global Colors */
+        .care-tiers h2,
+        .care-tiers p,
+        .diagnostic-journey h2,
+        .diagnostic-journey p,
+        .specialties h2,
+        .specialties p {
+            color: #1b261a;
+        }
+
+        h2,
+        h3 {
+            font-weight: 900 !important;
+        }
+
+        /* Care Tiers */
+        .care-tiers {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .tier-card {
+            background: #fbfaf5;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .tier-card.active {
+            background: #1b261a;
+            color: #fff;
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .tier-card.active h3,
+        .tier-card.active p {
+            color: #fff;
+        }
+
+        .tier-card:hover:not(.active) {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .tier-icon {
+            font-size: 48px;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+        }
+
+        .tier-card h3 {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #1b261a;
+        }
+
+        .tier-features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .tier-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1b261a;
+        }
+
+        .tier-card.active .tier-features li {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .tier-features li::before {
+            content: '✓';
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .tier-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #8b9467;
+            color: #1b261a;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .tier-card.active .tier-btn {
+            background: var(--accent-gold);
+            color: #fff;
+        }
+
+        .tier-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Telemetry Hub */
+        .telemetry-hub {
+            padding: 140px 0;
+            background: #1b261a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .telemetry-hub h2,
+        .telemetry-hub p {
+            color: #fff;
+        }
+
+        .count-up {
+            color: var(--accent-gold) !important;
+            font-weight: 900;
+        }
+
+        .hub-map-placeholder {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hub-icon {
+            font-size: 120px;
+            color: var(--accent-gold);
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            animation: hubPulse 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            opacity: 0;
+        }
+
+        .hub-icon {
+            font-size: 120px;
+            color: var(--accent-gold);
+            z-index: 2;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 20px rgba(166, 141, 96, 0.4));
+            animation: iconFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        @keyframes hubPulse {
+            0% {
+                transform: scale(0.6);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        /* Diagnostic Journey */
+        .diagnostic-journey {
+            padding: 140px 0;
+            background: #fdfdfa;
+        }
+
+        .journey-path {
+            position: relative;
+            max-width: 900px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+        }
+
+        .journey-step {
+            position: relative;
+            padding: 40px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px;
+            left: 40px;
+            width: 50px;
+            height: 50px;
+            background: #1b261a;
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .journey-step h3 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1b261a;
+        }
+
+        @media (max-width: 991px) {
+
+            .specialties-content,
+            .impact-container {
+                flex-direction: column;
+                gap: 60px;
+                text-align: center;
+            }
+
+            .benefits-grid,
+            .tier-grid,
+            .journey-path {
+                grid-template-columns: 1fr;
+            }
+
+            .dark-pages-hero h1 {
+                font-size: 48px;
+            }
+
+            .specialties-header h2 {
+                font-size: 38px;
+            }
+
+            .specialties-tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-item {
+                flex: 1 1 50%;
+            }
+
+            .specialties-left,
+            .specialties-right {
+                width: 100%;
+                text-align: center;
+            }
+
+            .checkmark-list li {
+                justify-content: center;
+            }
+
+            .impact-text {
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .stats-list {
+                justify-content: center;
+            }
+
+            .care-tiers .container,
+            .diagnostic-journey .container {
+                text-align: center;
+            }
+
+            .journey-step {
+                margin-top: 30px;
+            }
+
+            .mobile-menu-toggle {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="premium-about-page">
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.webp" alt="MedTech Logo" class="header-logo">
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="dropdown">
+                    <a href="index.html">Home <span class="dropdown-icon">⮟</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html">Home 1</a></li>
+                        <li><a href="home2.html">Home 2</a></li>
+                    </ul>
+                </li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="Login.html">Login</a></li>
+                <li><a href="Dashboard.html">Dashboard</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+            <a href="home1404.html" class="btn-purchase">Get Quote</a>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section 1: Refined Hero -->
+        <section class="dark-pages-hero">
+            <div class="container">
+                <h1 class="reveal-up">OUR SERVICES</h1>
+                <div class="breadcrumbs reveal-up">
+                    <a href="home1404.html" style="color: inherit; text-decoration: none;">HOME</a> / <span
+                        style="color: #a68d60;">SERVICES</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Infinite Marquee Banner -->
+        <div class="infinite-marquee refined"
+            style="background-color: #929a73; padding: 22px 0; overflow: hidden; white-space: nowrap;">
+            <div class="marquee-inner refined"
+                style="display: inline-block; animation: marquee-scroll 30s linear infinite;">
+                <span
+                    style="font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-right: 40px; color: #f4f4ec;">Innovative
+                    Solutions ❃ Precision Care ❃ Advanced Diagnostics ❃ Future of Medicine ❃ Clinical Excellence
+                    ❃</span>
+                <span
+                    style="font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-right: 40px; color: #f4f4ec;">Innovative
+                    Solutions ❃ Precision Care ❃ Advanced Diagnostics ❃ Future of Medicine ❃ Clinical Excellence
+                    ❃</span>
+                <span
+                    style="font-size: 26px; font-weight: 500; font-family: 'Playfair Display', serif; margin-right: 40px; color: #f4f4ec;">Innovative
+                    Solutions ❃ Precision Care ❃ Advanced Diagnostics ❃ Future of Medicine ❃ Clinical Excellence
+                    ❃</span>
+            </div>
+        </div>
+        <style>
+            @keyframes marquee-scroll {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+        </style>
+
+        <!-- Section 3: Interactive Specialties (Tabs) -->
+        <section id="specialties-section" class="specialties">
+            <div class="container">
+                <div class="specialties-header reveal-up">
+                    <span class="tag-mini"
+                        style="font-size: 11px; letter-spacing: 3px; color: #2c332a; font-weight: 700; text-transform: uppercase;">
+                        CORE CAPABILITIES
+                    </span>
+                    <h2>Enhancing patient outcomes with innovation and care.</h2>
+                </div>
+
+                <div class="specialties-tabs reveal-up">
+                    <div class="tab-item active" data-tab="1" data-image="assets/medical-tabs-1.webp"
+                        data-desc="Harnessing advanced neurological mapping and AI-driven analysis to provide microscopic accuracy in brain and nerve diagnostics."
+                        data-points='["High-resolution sub-millimeter neural imaging","Real-time synaptic activity monitoring","AI-assisted cognitive pattern recognition"]'>
+                        <svg class="tab-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                        Neural Precision
+                    </div>
+                    <div class="tab-item" data-tab="2" data-image="assets/medical-tabs-2.webp"
+                        data-desc="Revolutionizing patient care with continuous, non-invasive clinical oversight that predicts complications before they arise."
+                        data-points='["24/7 automated vital sign assessment","Predictive analytics for patient stability","Seamless hospital-wide telemetry integration"]'>
+                        <svg class="tab-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                        Clinical Monitoring
+                    </div>
+                    <div class="tab-item" data-tab="3" data-image="assets/medical-tabs-3.webp"
+                        data-desc="Empowering surgeons with state-of-the-art robotic assistance that ensures tremors are eliminated and movements are micro-exact."
+                        data-points='["Sub-micron tactile feedback technology","Minimal invasive robotic-assisted surgery","Enhanced 3D visualization for precision"]'>
+                        <svg class="tab-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 2v20m10-10H2" />
+                        </svg>
+                        Robotic Systems
+                    </div>
+                </div>
+
+                <div class="specialties-content">
+                    <div class="specialties-left reveal-up">
+                        <p id="specialties-desc">Harnessing advanced neurological mapping and AI-driven analysis to
+                            provide microscopic accuracy in brain and nerve diagnostics.</p>
+                        <ul class="checkmark-list" id="specialties-points">
+                            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> High-resolution sub-millimeter neural imaging</li>
+                            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> Real-time synaptic activity monitoring</li>
+                            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg> AI-assisted cognitive pattern recognition</li>
+                        </ul>
+                        <a href="home1404.html" class="btn-khaki">Inquiry Now</a>
+                    </div>
+                    <div class="specialties-right reveal-up">
+                        <div class="tab-image-container">
+                            <img id="specialties-image" src="assets/medical-tabs-1.webp" alt="Specialties Visual">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 5: Care Tiers (New) -->
+        <section class="care-tiers reveal-up">
+            <div class="container">
+                <div class="specialties-header">
+                    <span class="tag-mini">CARE PACKAGES</span>
+                    <h2 class="serif-title">Tailored clinical excellence for every institutional need.</h2>
+                </div>
+                <div class="tier-grid">
+                    <div class="tier-card">
+                        <div class="tier-header">
+                            <i class="fas fa-microscope tier-icon"></i>
+                            <h3>Core Tier</h3>
+                        </div>
+                        <p>Essential diagnostic tools with standard AI support and cloud synchronization.</p>
+                        <ul class="tier-features">
+                            <li>Standard Neural Mapping</li>
+                            <li>24/7 Vital Monitoring</li>
+                            <li>Weekly AI Reports</li>
+                        </ul>
+                        <a href="home1404.html" class="tier-btn">Select Plan</a>
+                    </div>
+                    <div class="tier-card active">
+                        <div class="tier-header">
+                            <i class="fas fa-brain tier-icon"></i>
+                            <h3>Advanced Tier</h3>
+                        </div>
+                        <p>High-fidelity diagnostics with predictive analytics and priority clinical support.</p>
+                        <ul class="tier-features">
+                            <li>Sub-millimeter Imaging</li>
+                            <li>Predictive Vital Alerts</li>
+                            <li>Daily AI Analytics</li>
+                        </ul>
+                        <a href="home1404.html" class="tier-btn">Select Plan</a>
+                    </div>
+                    <div class="tier-card">
+                        <div class="tier-header">
+                            <i class="fas fa-dna tier-icon"></i>
+                            <h3>Elite Tier</h3>
+                        </div>
+                        <p>Total clinical integration with robotic assistance and dedicated diagnostic suites.</p>
+                        <ul class="tier-features">
+                            <li>Tactile Robotic Feedback</li>
+                            <li>Real-time Telemetry Hub</li>
+                            <li>Dedicated AI Consultant</li>
+                        </ul>
+                        <a href="home1404.html" class="tier-btn">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Telemetry Hub (New) -->
+        <section class="telemetry-hub reveal-up">
+            <div class="container impact-container">
+                <div class="impact-text">
+                    <span class="tag">
+                        <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                        GLOBAL REACH
+                    </span>
+                    <h2 class="serif-title"
+                        style="font-size: 64px; letter-spacing: -1px; line-height: 1; margin-bottom: 30px;">A Precision
+                        Pulse <br><span style="color: var(--accent-gold);">Across Borders</span></h2>
+                    <p style="font-size: 18px; opacity: 0.9; max-width: 500px; line-height: 1.6;">Our global telemetry
+                        network monitors over 500,000 patients in real-time, ensuring that clinical expertise is never
+                        more than a millisecond away.</p>
+                    <div class="stats-list" style="display: flex; gap: 40px; margin-top: 40px;">
+                        <div class="stat-item">
+                            <h3 class="count-up">500</h3>
+                            <p>Global Facilities</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="count-up">12</h3>
+                            <p>Regional Hubs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="impact-visualization">
+                    <div class="hub-map-placeholder">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring" style="animation-delay: 1s;"></div>
+                        <div class="pulse-ring" style="animation-delay: 2s;"></div>
+                        <i class="fas fa-globe-americas hub-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Diagnostic Journey (New) -->
+        <section class="diagnostic-journey reveal-up">
+            <div class="container">
+                <div class="specialties-header">
+                    <span class="tag-mini">PATIENT PATHWAY</span>
+                    <h2 class="serif-title">The Diagnostic Journey</h2>
+                </div>
+                <div class="journey-path">
+                    <div class="journey-step">
+                        <div class="step-num">01</div>
+                        <div class="step-content">
+                            <h3>Initial Consultation</h3>
+                            <p>Seamless data intake and preliminary AI assessment of patient history.</p>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-num">02</div>
+                        <div class="step-content">
+                            <h3>Precision Imaging</h3>
+                            <p>High-fidelity diagnostics using our sub-millimeter neural mapping systems.</p>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-num">03</div>
+                        <div class="step-content">
+                            <h3>AI Synthesis</h3>
+                            <p>Comprehensive cross-referencing with global medical databases for accurate results.</p>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-num">04</div>
+                        <div class="step-content">
+                            <h3>Clinical Action</h3>
+                            <p>Final report delivery with precision treatment pathways and robotic support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-decoration left-bottom"></div>
+        <div class="footer-decoration right-top"></div>
+
+        <div class="container">
+            <!-- Footer Top Bar -->
+            <div class="footer-top-bar">
+                <div class="footer-logo-brand">
+                    <a href="index.html">
+                        <img src="assets/logo.webp" alt="MedTech Logo" class="footer-logo"
+                            style="height: 40px; width: auto;">
+                    </a>
+                </div>
+                <div class="footer-social-strip">
+                    <a href="home1404.html" class="social-box"><i class="fab fa-pinterest-p">P</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-x-twitter">X</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-facebook-f">f</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-instagram">O</i></a>
+                </div>
+            </div>
+
+            <!-- Footer Main Content -->
+            <div class="footer-main-grid">
+                <!-- Column 1: Quick Links -->
+                <div class="footer-main-col">
+                    <h3 class="footer-title">Quick Link</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About Us.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Newsletter -->
+                <div class="footer-main-col newsletter-center">
+                    <h3 class="footer-title serif-title">Subscribe newsletters</h3>
+                    <form action="home1404.html" class="newsletter-inline">
+                        <input type="email" placeholder="Enter Your Email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="footer-sub-links">
+                        <a href="home1404.html">Help</a>
+                        <span class="sub-sep">/</span>
+                        <a href="home1404.html">Privacy Policy</a>
+                        <span class="sub-sep">/</span>
+                        <a href="home1404.html">Terms & Condition</a>
+                    </div>
+                </div>
+
+                <!-- Column 3: Contact -->
+                <div class="footer-main-col contact-col">
+                    <h3 class="footer-title">Get In Touch</h3>
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <span class="contact-text">+91 - 123 466 963</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span class="contact-text">info@stackly.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span class="contact-text">Aiswraya complex, coimbatore,tamilnadu
+                                india</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>Copyright © 2026 All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // IntersectionObserver for reveal animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up, .reveal').forEach(el => observer.observe(el));
+
+            // Specialized Tab Logic
+            const tabs = document.querySelectorAll('.tab-item');
+            const tabImage = document.getElementById('specialties-image');
+            const specDesc = document.getElementById('specialties-desc');
+            const specPoints = document.getElementById('specialties-points');
+
+            if (tabs.length > 0) {
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        if (tab.classList.contains('active')) return;
+
+                        tabs.forEach(t => t.classList.remove('active'));
+                        tab.classList.add('active');
+
+                        const newSrc = tab.getAttribute('data-image');
+                        const newDesc = tab.getAttribute('data-desc');
+                        const newPoints = JSON.parse(tab.getAttribute('data-points'));
+
+                        gsap.to([tabImage, specDesc, specPoints], {
+                            opacity: 0,
+                            y: 20,
+                            duration: 0.4,
+                            stagger: 0.1,
+                            onComplete: () => {
+                                tabImage.src = newSrc;
+                                specDesc.innerText = newDesc;
+                                specPoints.innerHTML = newPoints.map(p => `
+                                    <li>
+                                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        ${p}
+                                    </li>
+                                `).join('');
+
+                                gsap.to([tabImage, specDesc, specPoints], {
+                                    opacity: 1,
+                                    y: 0,
+                                    duration: 0.6,
+                                    stagger: 0.1,
+                                    ease: "power2.out"
+                                });
+                            }
+                        });
+                    });
+                });
+            }
+
+            // Count-up animation for stats
+            const countUp = (el) => {
+                const target = parseInt(el.innerText);
+                let count = 0;
+                const duration = 2000;
+                const increment = target / (duration / 16);
+
+                const updateCount = () => {
+                    count += increment;
+                    if (count < target) {
+                        el.innerText = Math.floor(count) + (el.innerText.includes('M') ? 'M+' : (el.innerText.includes('%') ? '%' : '+'));
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        el.innerText = target + (el.innerText.includes('M') ? 'M+' : (el.innerText.includes('%') ? '%' : '+'));
+                    }
+                };
+                updateCount();
+            };
+
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counters = entry.target.querySelectorAll('.count-up');
+                        counters.forEach(counter => countUp(counter));
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const statsList = document.querySelector('.stats-list');
+            if (statsList) statsObserver.observe(statsList);
+
+            // Telemetry Hub Specific Animations (Beautiful & Visible)
+            const telemetryHeading = document.querySelector(".telemetry-hub h2");
+            if (telemetryHeading) {
+                const split = new SplitText(telemetryHeading, { type: "lines" });
+                gsap.set(split.lines, { overflow: "hidden" });
+
+                gsap.from(split.lines, {
+                    scrollTrigger: {
+                        trigger: ".telemetry-hub",
+                        start: "top 75%",
+                    },
+                    yPercent: 100,
+                    duration: 1.2,
+                    stagger: 0.2,
+                    ease: "power4.out"
+                });
+            }
+
+            gsap.from([".telemetry-hub .tag", ".telemetry-hub p", ".telemetry-hub .stats-list"], {
+                scrollTrigger: {
+                    trigger: ".telemetry-hub",
+                    start: "top 70%",
+                },
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                stagger: 0.15,
+                ease: "power2.out"
+            });
+
+            gsap.from(".telemetry-hub .impact-visualization", {
+                scrollTrigger: {
+                    trigger: ".telemetry-hub",
+                    start: "top 70%",
+                },
+                opacity: 0,
+                scale: 0.95,
+                duration: 2,
+                ease: "expo.out"
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MediCore Precision Technology</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="assets/SplitText3.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/logo.webp" alt="MedTech Logo" class="header-logo">
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="dropdown">
+                    <a href="index.html">Home <span class="dropdown-icon">⮟</span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html">Home 1</a></li>
+                        <li><a href="home2.html">Home 2</a></li>
+                    </ul>
+                </li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="product.html">Product</a></li>
+                <li><a href="Login.html">Login</a></li>
+                <li><a href="Dashboard.html">Dashboard</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+            <a href="#" class="btn-purchase">Get Quote</a>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="internal-hero dark-pages-hero exact-match">
+            <div class="container">
+                <h1 class="reveal-up">ABOUT US</h1>
+                <div class="breadcrumbs exact-match reveal-up">
+                    <a href="index.html" style="color: inherit; text-decoration: none;">HOME</a> / <span>ABOUT US</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="marquee">
+            <div class="marquee-content">
+                <span>Precision Engineering ✽ Clinical Excellence ✽ Diagnostic Innovation ✽ Future of Healthcare ✽
+                    Precision Engineering ✽ Clinical Excellence ✽ Diagnostic Innovation ✽ Future of Healthcare ✽</span>
+                <span>Precision Engineering ✽ Clinical Excellence ✽ Diagnostic Innovation ✽ Future of Healthcare ✽
+                    Precision Engineering ✽ Clinical Excellence ✽ Diagnostic Innovation ✽ Future of Healthcare ✽</span>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-image">
+                    <img src="assets/ventilator.webp" alt="Ventilator Background" class="about-leaf-bg">
+                    <img src="assets/med_device_atmospheric_seamless_1772167814173.webp" alt="System Analysis"
+                        class="parallax-about">
+                    <img src="assets/ventilator.webp" alt="Ventilator Foreground" class="about-leaf-fg">
+                </div>
+                <div class="about-content">
+                    <span class="tag">
+                        <svg class="tag-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+                        </svg>
+                        INNOVATION & CORE
+                    </span>
+                    <h2>Enhancing patient outcomes with innovation and care.</h2>
+
+                    <div class="about-feature-list">
+                        <div class="feature-row">
+                            <div class="feature-icon-large">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h3>The Essence of Accuracy</h3>
+                                <p>Experience medical diagnostics redefined with unparalleled precision and reliability
+                                    Our systems blend technological innovation for seamless healthcare.</p>
+                            </div>
+                        </div>
+                        <div class="feature-row">
+                            <div class="feature-icon-large">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                                </svg>
+                            </div>
+                            <div class="feature-text">
+                                <h3>High-Performance Analytics</h3>
+                                <p>Experience medical diagnostics redefined with unparalleled precision and reliability
+                                    Our systems blend technological innovation for seamless healthcare.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="vision-mission">
+            <div class="container">
+                <div class="vision-grid">
+                    <div class="vision-card reveal-up">
+                        <div class="vision-icon">
+                            <span style="font-size: 40px; color: #8b9467;">👁️</span>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To redefine the standard of clinical excellence through neural precision and AI-driven
+                            diagnostics worldwide, ensuring every patient receives the most accurate care possible.</p>
+                    </div>
+                    <div class="vision-card reveal-up">
+                        <div class="vision-icon">
+                            <span style="font-size: 40px; color: #8b9467;">🎯</span>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To empower healthcare providers with the tools they need to ensure the best possible patient
+                            outcomes through relentless innovation and a commitment to clinical safety.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Journey Section -->
+        <section class="journey-timeline">
+            <div class="container">
+                <div class="journey-header reveal-up">
+                    <span class="tag">
+                        <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                        OUR EVOLUTION
+                    </span>
+                    <h2>A Decade of Precision</h2>
+                    <div class="journey-main-img"
+                        style="max-width: 800px; margin: 40px auto 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.3);">
+                        <img src="assets/journey.webp" alt="MediCore Journey" style="width: 100%; display: block;">
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-item reveal-up">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>2015: The Inception</h4>
+                            <p>Founded with a core team of data scientists and radiologists, MediCore began developing
+                                neural-link diagnostic algorithms in a small lab in Geneva.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-up">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>2018: Diagnostic Breakthrough</h4>
+                            <p>Released the Medi-Map v1.0, the first AI system capable of 99.8% accuracy in early
+                                neuro-degenerative detection, adopted by 50 leading hospitals.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-up">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>2021: Global Expansion</h4>
+                            <p>Opened regional innovation hubs in London and Mumbai, expanding our clinical reach across
+                                Europe and South Asia, certifying over 2,000 specialists.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-up">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h4>2024: The Future</h4>
+                            <p>Launching the Neural-X Platform, a next-gen diagnostic ecosystem integrating real-time
+                                MRI data with cloud-based predictive health analytics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section class="leadership-team">
+            <div class="container">
+                <div class="section-header-center reveal-up">
+                    <span class="tag">
+                        <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8zm10 10V11m-4 4h8" />
+                        </svg>
+                        GUIDING EXCELLENCE
+                    </span>
+                    <h2
+                        style="font-family: 'Playfair Display', serif; font-size: 52px; color: #1b261a; margin-top: 20px;">
+                        Leadership Team</h2>
+                </div>
+
+                <div class="leadership-grid">
+                    <div class="leader-card reveal-up">
+                        <div class="leader-image-wrap">
+                            <img src="assets/d1.webp" alt="Dr. Elena Thorne">
+                        </div>
+                        <h4>Dr. Elena Thorne</h4>
+                        <span>Chief Medical Officer</span>
+                    </div>
+                    <div class="leader-card reveal-up" style="transition-delay: 0.2s;">
+                        <div class="leader-image-wrap">
+                            <img src="assets/d2.webp" alt="Marcus Vance">
+                        </div>
+                        <h4>Marcus Vance</h4>
+                        <span>Head of Innovation</span>
+                    </div>
+                    <div class="leader-card reveal-up" style="transition-delay: 0.4s;">
+                        <div class="leader-image-wrap">
+                            <img src="assets/d4.webp" alt="Sarah Jennings">
+                        </div>
+                        <h4>Sarah Jennings</h4>
+                        <span>Lead Data Scientist</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Impact Section -->
+        <section class="global-impact">
+            <div class="container">
+                <div class="impact-container">
+                    <div class="impact-text reveal-up">
+                        <span class="tag">
+                            <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path
+                                    d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                            </svg>
+                            GLOBAL FOOTPRINT
+                        </span>
+                        <h2
+                            style="font-family: 'Playfair Display', serif; font-size: 52px; color: #1b261a; margin: 20px 0 40px;">
+                            Clinical Reach Beyond Borders.</h2>
+
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <h3 class="count-up">1.2M+</h3>
+                                <p>Patients Monitored</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 class="count-up">250+</h3>
+                                <p>Partner Hospitals</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3 class="count-up">15</h3>
+                                <p>Innovation Hubs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="impact-visualization reveal-up" style="transition-delay: 0.3s;">
+                        <img src="assets/global-map.webp" alt="Global Clinical Network">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-decoration left-bottom"></div>
+        <div class="footer-decoration right-top"></div>
+
+        <div class="container">
+            <div class="footer-top-bar">
+                <div class="footer-logo-brand">
+                    <a href="index.html">
+                        <img src="assets/logo.webp" alt="MedTech Logo" class="footer-logo"
+                            style="height: 40px; width: auto;">
+                    </a>
+                </div>
+                <div class="footer-social-strip">
+                    <a href="home1404.html" class="social-box"><i class="fab fa-pinterest-p">P</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-x-twitter">X</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-facebook-f">f</i></a>
+                    <a href="home1404.html" class="social-box"><i class="fab fa-instagram">O</i></a>
+                </div>
+            </div>
+
+            <div class="footer-main-grid">
+                <div class="footer-main-col">
+                    <h3 class="footer-title">Quick Link</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About Us.html">About Us</a></li>
+                        <li><a href="Blog.html">Blog</a></li>
+                        <li><a href="home1404.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-main-col newsletter-center">
+                    <h3 class="footer-title serif-title">Subscribe newsletters</h3>
+                    <form action="home1404.html" class="newsletter-inline">
+                        <input type="email" placeholder="Enter Your Email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                    <div class="footer-sub-links">
+                        <a href="home1404.html">Help</a>
+                        <span class="sub-sep">/</span>
+                        <a href="home1404.html">Privacy Policy</a>
+                        <span class="sub-sep">/</span>
+                        <a href="home1404.html">Terms & Condition</a>
+                    </div>
+                </div>
+
+                <div class="footer-main-col contact-col">
+                    <h3 class="footer-title">Get In Touch</h3>
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <span class="contact-text">+91 - 123 466 963</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span class="contact-text">info@stackly.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span class="contact-text">Aiswraya complex, coimbatore,tamilnadu
+                                india</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>Copyright © 2026 All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // IntersectionObserver for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up, .reveal').forEach(el => observer.observe(el));
+
+        // Count-up animation for stats
+        const countUp = (el) => {
+            const target = parseInt(el.innerText);
+            let count = 0;
+            const duration = 2000; // 2 seconds
+            const increment = target / (duration / 16);
+
+            const updateCount = () => {
+                count += increment;
+                if (count < target) {
+                    el.innerText = Math.floor(count) + (el.innerText.includes('M') ? 'M+' : (el.innerText.includes('%') ? '%' : '+'));
+                    requestAnimationFrame(updateCount);
+                } else {
+                    el.innerText = target + (el.innerText.includes('M') ? 'M+' : (el.innerText.includes('%') ? '%' : '+'));
+                }
+            };
+            updateCount();
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.count-up');
+                    counters.forEach(counter => countUp(counter));
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-list');
+        if (statsSection) statsObserver.observe(statsSection);
+    </script>
+</body>
+
+</html>
